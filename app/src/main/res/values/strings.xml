@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name" translatable="false">My Application2</string>
+    <string name="hello_world" translatable="false">Hello World</string>
+    <string name="input_you_name" translatable="false">Input your name</string>
+    <string name="bmi">Calculate Your BMI</string>
+    <string name="height">Please enter your height:(m)</string>
+    <string name="weight">Please enter your weight:(kg)</string>
+    <string name="calculate">Calculate</string>
+    <string name="result">Result</string>
+    <string name="advice">Wish You Good Health ！</string>
+</resources>

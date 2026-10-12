@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Application2</string>
+    <string name="bmi">计算您的BMI</string>
+    <string name="height">请输入您的身高：（m）</string>
+    <string name="weight">请输入您的体重：（kg）</string>
+    <string name="calculate">计算</string>
+    <string name="result">结果</string>
+    <string name="advice">祝您身体健康！</string>
+</resources>
