@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".RateActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/input1"
+            android:layout_width="match_parent"
+            android:layout_height="66dp"
+            android:layout_marginTop="30dp"
+            android:drawableTint="#121111"
+            android:ems="10"
+            android:gravity="center"
+            android:hint="imput RMB"
+            android:shadowColor="#070707" />
+
+        <TextView
+            android:id="@+id/text1"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="@string/Hello"
+            android:textSize="40sp" />
+
+        <Button
+            android:id="@+id/bt1"
+            android:layout_width="350dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:backgroundTint="#FF9800"
+            android:onClick="btnClick"
+            android:text="DOLLAR" />
+
+        <Button
+            android:id="@+id/bt2"
+            android:layout_width="350dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:backgroundTint="#FF9800"
+            android:onClick="btnClick"
+            android:text="EURO" />
+
+        <Button
+            android:id="@+id/bt3"
+            android:layout_width="350dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:backgroundTint="#FF9800"
+            android:onClick="btnClick"
+            android:text="WON" />
+
+        <Button
+            android:id="@+id/bt4"
+            android:layout_width="350dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#FF9800"
+            android:onClick="btnClick"
+            android:text="CONFIG" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
