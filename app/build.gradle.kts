@@ -32,6 +32,7 @@ android {
 }
 
 dependencies {
+    implementation("org.jsoup:jsoup:1.23.2")
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
