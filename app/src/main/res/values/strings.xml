@@ -8,4 +8,8 @@
     <string name="calculate">Calculate</string>
     <string name="result">Result</string>
     <string name="advice">Wish You Good Health ！</string>
+    <string name="Hello">Hello</string>
+    <string name="team">Team A</string>
+    <string name="CourtCounter">CourtCounter</string>
+
 </resources>

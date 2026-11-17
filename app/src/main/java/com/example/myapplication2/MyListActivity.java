@@ -1,0 +1,122 @@
+package com.example.myapplication2;
+
+import static android.content.ContentValues.TAG;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import android.widget.SimpleAdapter;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+public class MyListActivity extends AppCompatActivity {
+
+    private ListView mylist2;
+    private List<HashMap<String, String>> listData;
+    private MyAdapter adapter;
+    private Handler handler;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_my_list);
+//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+//            return insets;
+//        });
+
+        mylist2 = findViewById(R.id.mylist);
+
+        listData = new ArrayList<>();
+
+        //构造适配器
+//        SimpleAdapter simpleAdapter = new SimpleAdapter(this,
+//                listData,R.layout.list_item,
+//                new String[]{"currency","exrate"},
+//                new int[]{R.id.itemTitle,R.id.itemDetail}
+//        );
+
+        adapter = new MyAdapter(MyListActivity.this, R.layout.list_item, listData);
+        //绑定适配器
+        mylist2.setAdapter(adapter);
+
+        handler = new Handler(Looper.myLooper()) {
+            @Override
+            public void handleMessage(@NonNull Message msg) {
+                super.handleMessage(msg);
+                //处理返回数据
+                if (msg.what == 9) {
+                    List<HashMap<String, String>> mylist =
+                            (List<HashMap<String, String>>) msg.obj;
+
+                    Log.i(TAG, "handleMessage: mylist.size=" + mylist.size());
+
+                    listData.clear();
+                    listData.addAll(mylist);
+                    adapter.notifyDataSetChanged();
+
+                    Toast.makeText(
+                            MyListActivity.this,
+                            "汇率数量：" + mylist.size(),
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
+            }
+        };
+
+
+        mylist2.setOnItemClickListener(
+                new AdapterView.OnItemClickListener() {
+                    @Override
+                    public void onItemClick(
+                            AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id
+                    ) {
+                        HashMap<String, String> map =
+                                (HashMap<String, String>) parent.getItemAtPosition(position);
+
+                        String currency = map.get("currency");
+                        String exrate = map.get("exrate");
+
+                        Log.i(TAG, "onItemClick: currency=" + currency);
+                        Log.i(TAG, "onItemClick: exrate=" + exrate);
+
+                        Intent intent = new Intent(
+                                MyListActivity.this,
+                                RateActivity.class
+                        );
+                        intent.putExtra("currency", currency);
+                        intent.putExtra("exrate", exrate);
+                        startActivity(intent);
+                    }
+                }
+        );
+
+        WebThread webThread = new WebThread();
+        webThread.setHandler(handler);
+        Thread t = new Thread(webThread);
+        t.start();
+    }
+}

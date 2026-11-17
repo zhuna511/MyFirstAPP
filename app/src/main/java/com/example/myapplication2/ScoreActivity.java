@@ -1,11 +1,16 @@
 package com.example.myapplication2;
 
+import static android.content.ContentValues.TAG;
+
+import android.nfc.Tag;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -72,6 +77,28 @@ public class ScoreActivity extends AppCompatActivity implements View.OnClickList
             pointB = 0;
         }
 
+        scoreA.setText(String.valueOf(pointA));
+        scoreB.setText(String.valueOf(pointB));
+
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt("teama_score",pointA);
+        outState.putInt("teamb_score",pointB);
+
+        Log.i(TAG,"onSaveInstanceState:");
+
+    }
+
+    @Override
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        pointA = savedInstanceState.getInt("teama_score", 0);
+        pointB = savedInstanceState.getInt("teamb_score", 0);
+
+        Log.i(TAG, "onRestoreInstanceState:");
         scoreA.setText(String.valueOf(pointA));
         scoreB.setText(String.valueOf(pointB));
 

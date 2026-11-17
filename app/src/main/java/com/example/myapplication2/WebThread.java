@@ -9,6 +9,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class WebThread implements Runnable {
@@ -26,8 +27,8 @@ public class WebThread implements Runnable {
 
         Log.i(TAG, "run:开始获取网络数据");
 
-        List<String> list2 =
-                new ArrayList<String>();
+        List<HashMap<String, String>> list2 =
+                new ArrayList<HashMap<String, String>>();
 
         try {
             String url =
@@ -80,18 +81,18 @@ public class WebThread implements Runnable {
                     if (!name.isEmpty()
                             && !rate.isEmpty()) {
 
-                        String item =
-                                name + " ==> " + rate;
-
+                        HashMap<String, String> item = new HashMap<String, String>();
+                        item.put("currency", name);
+                        item.put("exrate", rate);
                         list2.add(item);
 
-                        Log.i(TAG, item);
+                        Log.i(TAG, "币种：" + name + "，汇率：" + rate);
                     }
                 }
             }
 
             Message msg =
-                    handler.obtainMessage(8);
+                    handler.obtainMessage(9);
 
             msg.obj = list2;
 

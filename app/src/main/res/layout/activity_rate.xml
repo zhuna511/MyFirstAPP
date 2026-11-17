@@ -12,61 +12,29 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+        <TextView
+            android:id="@+id/currencyName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="币种"
+            android:textSize="30sp" />
+
         <EditText
             android:id="@+id/input1"
             android:layout_width="match_parent"
-            android:layout_height="66dp"
-            android:layout_marginTop="30dp"
-            android:drawableTint="#121111"
-            android:ems="10"
-            android:gravity="center"
-            android:hint="imput RMB"
-            android:shadowColor="#070707" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Input RMB"
+            android:inputType="numberDecimal" />
 
         <TextView
             android:id="@+id/text1"
             android:layout_width="match_parent"
-            android:layout_height="80dp"
-            android:layout_marginTop="20dp"
+            android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="@string/Hello"
-            android:textSize="40sp" />
-
-        <Button
-            android:id="@+id/bt1"
-            android:layout_width="350dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:backgroundTint="#FF9800"
-            android:onClick="btnClick"
-            android:text="DOLLAR" />
-
-        <Button
-            android:id="@+id/bt2"
-            android:layout_width="350dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:backgroundTint="#FF9800"
-            android:onClick="btnClick"
-            android:text="EURO" />
-
-        <Button
-            android:id="@+id/bt3"
-            android:layout_width="350dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:backgroundTint="#FF9800"
-            android:onClick="btnClick"
-            android:text="WON" />
-
-        <Button
-            android:id="@+id/bt4"
-            android:layout_width="350dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="20dp"
-            android:backgroundTint="#FF9800"
-            android:onClick="btnClick"
-            android:text="CONFIG" />
+            android:text="换算结果"
+            android:textSize="24sp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
