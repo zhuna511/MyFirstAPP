@@ -22,6 +22,7 @@ public class WebThread implements Runnable {
     }
 
 
+
     @Override
     public void run() {
 
@@ -29,6 +30,7 @@ public class WebThread implements Runnable {
 
         List<HashMap<String, String>> list2 =
                 new ArrayList<HashMap<String, String>>();
+
 
         try {
             String url =

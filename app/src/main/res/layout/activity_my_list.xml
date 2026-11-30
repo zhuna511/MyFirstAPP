@@ -8,10 +8,22 @@
     tools:context=".MyListActivity">
 
 
-    <ListView
-        android:id="@+id/mylist"
+<!--    <ListView-->
+<!--        android:id="@+id/mylist"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"/>-->
+
+    <GridView
+        android:id="@+id/gridView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:layout_editor_absoluteX="1dp"
-        tools:layout_editor_absoluteY="1dp" />
+        android:numColumns="auto_fit"
+        android:columnWidth="130dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="NO DATA"
+        android:gravity="center"
+        android:id="@+id/nodata"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

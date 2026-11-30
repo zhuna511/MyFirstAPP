@@ -2,6 +2,7 @@ package com.example.myapplication2;
 
 import static android.content.ContentValues.TAG;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -11,6 +12,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.GridView;
 import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.SimpleAdapter;
@@ -18,6 +20,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -29,7 +32,7 @@ import java.util.List;
 
 public class MyListActivity extends AppCompatActivity {
 
-    private ListView mylist2;
+    private GridView mylist2;
     private List<HashMap<String, String>> listData;
     private MyAdapter adapter;
     private Handler handler;
@@ -45,7 +48,7 @@ public class MyListActivity extends AppCompatActivity {
 //            return insets;
 //        });
 
-        mylist2 = findViewById(R.id.mylist);
+        mylist2 = findViewById(R.id.gridView);
 
         listData = new ArrayList<>();
 
@@ -59,6 +62,7 @@ public class MyListActivity extends AppCompatActivity {
         adapter = new MyAdapter(MyListActivity.this, R.layout.list_item, listData);
         //绑定适配器
         mylist2.setAdapter(adapter);
+        mylist2.setEmptyView(findViewById(R.id.nodata));
 
         handler = new Handler(Looper.myLooper()) {
             @Override
@@ -93,6 +97,7 @@ public class MyListActivity extends AppCompatActivity {
                             View view,
                             int position,
                             long id
+
                     ) {
                         HashMap<String, String> map =
                                 (HashMap<String, String>) parent.getItemAtPosition(position);
@@ -111,8 +116,36 @@ public class MyListActivity extends AppCompatActivity {
                         intent.putExtra("exrate", exrate);
                         startActivity(intent);
                     }
+
                 }
         );
+
+        mylist2.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(MyListActivity.this);
+                builder.setTitle("提示")
+                        .setMessage("请确认是否删除当前数据")
+                        .setPositiveButton("是", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int witch) {
+                                listData.remove(position);
+                                adapter.notifyDataSetChanged();
+
+                                Toast.makeText(MyListActivity.this,
+                                        "已删除",
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        }).setNegativeButton("否",null);
+                builder.create().show();
+
+
+                return true;
+            }
+        });
+
+
+
 
         WebThread webThread = new WebThread();
         webThread.setHandler(handler);
