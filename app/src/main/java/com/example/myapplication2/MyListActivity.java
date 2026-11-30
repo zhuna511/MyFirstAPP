@@ -2,8 +2,10 @@ package com.example.myapplication2;
 
 import static android.content.ContentValues.TAG;
 
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -36,12 +38,19 @@ public class MyListActivity extends AppCompatActivity {
     private List<HashMap<String, String>> listData;
     private MyAdapter adapter;
     private Handler handler;
+    private String logData = "";
+    private final String DATA_SP_KEY = "lastRateDataStr";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_my_list);
+
+        SharedPreferences sp = getSharedPreferences("myrate", Context.MODE_PRIVATE);
+        logData = sp.getString(DATA_SP_KEY,"");
+        Log.i("List","lastRateDataStr="+logData);
 //        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
 //            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
 //            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -87,6 +96,9 @@ public class MyListActivity extends AppCompatActivity {
                 }
             }
         };
+
+        RateManager rateManager = new RateManager(this);
+        rateManager.add(new RateItem("new","2.5"));
 
 
         mylist2.setOnItemClickListener(
@@ -147,7 +159,7 @@ public class MyListActivity extends AppCompatActivity {
 
 
 
-        WebThread webThread = new WebThread();
+        WebThread webThread = new WebThread(this,logData);
         webThread.setHandler(handler);
         Thread t = new Thread(webThread);
         t.start();

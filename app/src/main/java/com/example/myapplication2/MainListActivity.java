@@ -35,11 +35,6 @@ public class MainListActivity extends ListActivity {
 //            return insets;
 //        });
         //准备数据
-        List<String> list1 = new ArrayList<String>();
-        for(int i = 10;i<111;i++){
-            list1.add("Item"+i);
-        }
-
         String[] list_data = {"one","two","three","four"};
 
         //构造适配器
@@ -53,7 +48,7 @@ public class MainListActivity extends ListActivity {
             public  void  handleMessage(@NonNull Message msg){
                 super.handleMessage(msg);
                 //处理返回数据
-                if(msg.what == 8){
+                if(msg.what == 9){
                     Log.i(TAG,"handMessage:get msg");
                     List<String> mylist = (List<String>) msg.obj;
                     Log.i(TAG,"handleMessage:mylist.size = " + mylist.size());
@@ -66,15 +61,13 @@ public class MainListActivity extends ListActivity {
                             );
 
                     setListAdapter(adapter);
-
-
-
                 }
             }
         };
 
+
         //指定一个线程获取网络数据
-        WebThread webThread = new WebThread();
+        WebThread webThread = new WebThread(this,"");
         webThread.setHandler(handler);
         Thread t = new Thread(webThread);
         t.start();
