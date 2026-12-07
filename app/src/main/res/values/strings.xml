@@ -11,5 +11,11 @@
     <string name="Hello">Hello</string>
     <string name="team">Team A</string>
     <string name="CourtCounter">CourtCounter</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="label_first">label_first</string>
+    <string name="label_second">label_second</string>
+    <string name="label_thi">label_third</string>
+    <string name="label_third">label_third</string>
 
 </resources>
